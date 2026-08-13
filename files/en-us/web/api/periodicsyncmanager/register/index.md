@@ -40,7 +40,7 @@ Returns a {{jsxref("Promise")}} that resolves with {{jsxref('undefined')}}.
 - `InvalidStateError` {{domxref("DOMException")}}
   - : Returned if there is no active {{domxref('ServiceWorker')}} present.
 - `NotAllowedError` {{domxref("DOMException")}}
-  - : Returned if permission for background periodic sync is not granted.
+  - : Returned if the `periodic-background-sync` permission is not granted. In Chromium browsers, this permission can be queried with {{domxref("Permissions.query", "navigator.permissions.query({ name: 'periodic-background-sync' })")}}.
 - `InvalidAccessError` {{domxref("DOMException")}}
   - : Returned if the active window is not the main window (not of `auxiliary` or `top-level` type).
 
