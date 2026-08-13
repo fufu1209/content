@@ -16,6 +16,8 @@ coordinate of the touch point relative to the viewport, including any scroll off
 A `double` floating point value representing the X coordinate of the touch point
 relative to the viewport, including any scroll offset.
 
+The value is in CSS pixels and is not affected by page zoom: a touch at the same layout position reports the same `pageX` value regardless of the zoom level. By contrast, {{domxref("Touch.screenX")}} is in physical (screen) pixels and scales with the zoom level.
+
 ## Examples
 
 This example illustrates how to access the {{domxref("Touch")}} object's

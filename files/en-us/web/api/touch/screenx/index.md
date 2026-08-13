@@ -14,9 +14,13 @@ Returns the X coordinate of the touch point relative to the screen, not includin
 
 A number.
 
+The X coordinate of the touch point relative to the left edge of the screen, in physical (screen) pixels.
+
+`screenX` is not affected by page zoom: a touch at the same physical screen location reports the same value regardless of the zoom level. This differs from {{domxref("Touch.clientX")}} and {{domxref("Touch.pageX")}}, which are in CSS pixels: at a zoom level of `Z`, one CSS pixel corresponds to `Z` screen pixels, so the `screenX` value of a touch at a given layout position scales with the zoom level.
+
 ## Examples
 
-This example illustrates how to access the {{domxref("Touch")}} object's `Touch.screenX` and {{domxref("Touch.screenY")}} properties. The `Touch.screenX` property is the horizontal (x) coordinate of a touch point relative to the screen in CSS pixels. The {{domxref("Touch.screenY")}} property is the vertical coordinate of a touch point relative to the screen in CSS pixels.
+This example illustrates how to access the {{domxref("Touch")}} object's `Touch.screenX` and {{domxref("Touch.screenY")}} properties. The `Touch.screenX` property is the horizontal (x) coordinate of a touch point relative to the screen in physical (screen) pixels. The {{domxref("Touch.screenY")}} property is the vertical coordinate of a touch point relative to the screen in physical (screen) pixels.
 
 In following simple code snippet, we assume the user initiates multiple touch contacts on an element with an id of `source` and then releases contacts with the surface. When the {{domxref("Element/touchstart_event", "touchstart")}} event handler is invoked, each touch point's `Touch.screenX` and {{domxref("Touch.screenY")}} coordinates are accessed.
 
@@ -26,7 +30,7 @@ const src = document.getElementById("source");
 
 src.addEventListener("touchstart", (e) => {
   // Iterate through the touch points and log each screenX/Y coordinate.
-  // The unit of each coordinate is CSS pixels.
+  // The unit of each coordinate is physical (screen) pixels.
   for (let i = 0; i < e.touches.length; i++) {
     console.log(`touchpoint[${i}].screenX = ${e.touches[i].screenX}`);
     console.log(`touchpoint[${i}].screenY = ${e.touches[i].screenY}`);
