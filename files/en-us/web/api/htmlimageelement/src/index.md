@@ -14,6 +14,8 @@ The **`src`** property of the {{domxref("HTMLImageElement")}} interface specifie
 
 A string. For more information about the syntax of the `src` attribute, see the HTML [`<img>`](/en-US/docs/Web/HTML/Reference/Elements/img#src) reference.
 
+Setting `src` starts the image download immediately: the browser fires a request for the specified URL as soon as the property is set, even if the element has not been attached to the document yet. This is what makes preloading with `new Image()` work, as shown in the example below.
+
 ## Examples
 
 ### Setting the src attribute
