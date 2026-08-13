@@ -219,6 +219,40 @@ for (int i = 0; i < encoded.Length; i++) {
 }
 ```
 
+## Sending messages
+
+Frames sent from the server to the client are encoded in the same way as frames from the client, with one important difference: **server-to-client frames are not masked**, so the mask bit is clear and no masking key is included.
+
+To send a text message:
+
+1. Set the first byte to `0b10000001` (`0x81`): the FIN bit set, and the text opcode (`0x1`).
+2. Set the second byte to the payload length in bytes. If the payload is 125 bytes or less, the length fits in a single byte. For payloads of 126–65535 bytes, set the second byte to `126` and put the length in the next two bytes (big-endian); for larger payloads, set it to `127` and put the length in the next eight bytes (big-endian).
+3. Append the UTF-8-encoded payload.
+
+For example, to send the text `"Hello!"`:
+
+```cs
+byte[] payload = Encoding.UTF8.GetBytes("Hello!");
+byte[] frame = new byte[payload.Length + 2];
+frame[0] = 0b10000001; // FIN bit + text opcode
+frame[1] = (byte)payload.Length;
+Array.Copy(payload, 0, frame, 2, payload.Length);
+stream.Write(frame, 0, frame.Length);
+```
+
+The server does not have to wait for a message from the client before sending: it can send **unsolicited messages** at any time after the handshake completes. For example, to send an unsolicited message every five seconds:
+
+```cs
+var timer = new System.Threading.Timer((state) => {
+    byte[] payload = Encoding.UTF8.GetBytes("Server says hello!");
+    byte[] frame = new byte[payload.Length + 2];
+    frame[0] = 0b10000001; // FIN bit + text opcode
+    frame[1] = (byte)payload.Length;
+    Array.Copy(payload, 0, frame, 2, payload.Length);
+    stream.Write(frame, 0, frame.Length);
+}, null, TimeSpan.Zero, TimeSpan.FromSeconds(5));
+```
+
 ## Put together
 
 ### ws-server.cs
