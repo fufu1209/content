@@ -71,6 +71,11 @@ GCM does provide built-in authentication, and for this reason it's often recomme
 
 The RSA-OAEP public-key encryption system is specified in [RFC 3447](https://datatracker.ietf.org/doc/html/rfc3447).
 
+> [!NOTE]
+> Because RSA-OAEP adds padding, the plaintext must be shorter than the RSA key size: the maximum message length is `k − 2·hLen − 2` bytes, where `k` is the length of the RSA modulus in bytes and `hLen` is the length of the hash function output in bytes ([RFC 8017, section 7.1.1](https://datatracker.ietf.org/doc/html/rfc8017#section-7.1.1)).
+> For example, a 2048-bit key (a 256-byte modulus) using SHA-256 (a 32-byte hash) can encrypt at most 190 bytes of data.
+> To encrypt longer messages, encrypt a random symmetric key with RSA-OAEP, then use that key with a symmetric algorithm such as AES-GCM to encrypt the message itself.
+
 ### AES-CTR
 
 This represents AES in Counter Mode, as specified in [NIST SP800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final).
